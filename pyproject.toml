@@ -1,0 +1,9 @@
+[project]
+name = "kmeans-penguins"
+version = "1.0.0"
+description = "K-Means from scratch on the Palmer Penguins dataset – with step-by-step animations"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

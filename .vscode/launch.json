@@ -1,0 +1,58 @@
+{
+    // Run & Debug (Ctrl+Shift+D) → pick a configuration at the top → F5
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1 · Elbow method (window)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.elbow",
+            "args": ["--show"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "2 · Demo: k-means++ initialization (window)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.demo_init",
+            "args": ["--show"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "3 · Pick your own: starting centers by click",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.interactive",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "4 · Main animation, slow convergence (window)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.animate",
+            "args": ["--show"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "5 · Label switching (window)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.label_switching",
+            "args": ["--show"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Generate all GIFs/PNGs for the README",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.make_all",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
