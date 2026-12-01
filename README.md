@@ -126,6 +126,59 @@ python -m src.label_switching --show
 python -m src.make_all                       # regenerate every GIF/PNG in assets/
 pytest -q
 ```
+### Theory: Hungarian matching
+
+**The problem.** After clustering we have a table $M$ where $M_{ij}$ is the number of
+penguins of species $i$ that ended up in cluster $j$. We want a one-to-one assignment
+$\sigma$ (cluster → species) that maximizes the number of correctly assigned penguins:
+
+$$\max_{\sigma} \sum_{i} M_{i,\sigma(i)}$$
+
+This is the classic **assignment problem**.
+
+**Why not just a majority vote?** Assigning each cluster the species that is most common
+in it can give two clusters the same species and leave another species without a cluster.
+The assignment problem enforces exactly one species per cluster.
+
+**Why not try all options?** With $k$ clusters there are $k!$ possible assignments. For
+$k = 3$ that is only 6, but for $k = 10$ it is already 3.6 million. The Hungarian
+algorithm (Kuhn 1955, Munkres 1957) solves the problem exactly in $O(k^3)$.
+
+**How it works (idea):**
+1. Turn the maximization into a minimization: cost $= \max(M) - M$.
+2. Subtract the minimum of each row, then of each column. This does not change which
+   assignment is optimal, because every assignment uses exactly one cell per row and
+   per column, so its total cost drops by the same constant.
+3. Cover all zeros with as few horizontal/vertical lines as possible. If $k$ lines are
+   needed, an optimal assignment can be picked among the zeros (one per row and column).
+4. Otherwise, subtract the smallest uncovered value from all uncovered cells, add it to
+   cells covered twice, and repeat from step 3.
+
+**Example (run 1 of the label switching animation):**
+
+| | Cluster 0 | Cluster 1 | Cluster 2 |
+|---|---|---|---|
+| Adelie | 0 | **147** | 4 |
+| Chinstrap | 8 | 5 | **55** |
+| Gentoo | **116** | 1 | 6 |
+
+Cost matrix $147 - M$, after subtracting each row's minimum (0, 92 and 31):
+
+| | Cluster 0 | Cluster 1 | Cluster 2 |
+|---|---|---|---|
+| Adelie | 147 | **0** | 143 |
+| Chinstrap | 47 | 50 | **0** |
+| Gentoo | **0** | 115 | 110 |
+
+There is already exactly one zero per row and column, so the optimum is found:
+cluster 0 → Gentoo, 1 → Adelie, 2 → Chinstrap, with 147 + 55 + 116 = 318 of 342
+penguins correct (93.0 %).
+
+**In the code:** `scipy.optimize.linear_sum_assignment(-M)` in `src/matching.py`. SciPy
+implements a faster variant of the same idea (a shortest augmenting path method), which
+gives the same optimal assignment. Note that the ARI does *not* need any matching,
+since it compares partitions independently of how the clusters are numbered.
+
 ## AI assistance
 
 This project was built in collaboration with Claude (Anthropic).
