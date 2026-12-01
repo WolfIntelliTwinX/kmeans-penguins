@@ -126,7 +126,16 @@ python -m src.label_switching --show
 python -m src.make_all                       # regenerate every GIF/PNG in assets/
 pytest -q
 ```
+## AI assistance
 
+This project was built in collaboration with Claude (Anthropic).
+
+- **My part:** concept and requirements (from-scratch implementation, slow convergence
+  for the animation, label switching, elbow method, interactive initialization),
+  reviewing the code, running and testing it.
+- **AI part:** large parts of the implementation, the animations and the README text.
+
+All results were checked against scikit-learn (see `tests/`).
 ## Data
 
 Horst AM, Hill AP, Gorman KB (2020). *palmerpenguins: Palmer Archipelago (Antarctica) penguin data.* R package version 0.1.0. doi:10.5281/zenodo.3960218. License: CC0.
