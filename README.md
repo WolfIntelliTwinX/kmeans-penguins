@@ -1,5 +1,9 @@
 # K-Means from Scratch – Palmer Penguins 🐧
 
+> **Note:** This repository is primarily a personal learning aid. I use it to
+> learn and understand machine learning. It was built with the help of AI
+> (details at the end of this README).
+
 K-Means **implemented from scratch in NumPy** (no `sklearn.cluster` in the algorithm) and animated step by step: how do three centers find the three penguin species Adelie, Chinstrap and Gentoo, using nothing but bill length and bill depth?
 
 ![K-Means animation](assets/kmeans_penguins.gif)
